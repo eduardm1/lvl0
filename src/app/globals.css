@@ -1,0 +1,508 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display-face);
+  --font-heading: var(--font-display-face);
+
+  --color-ink: var(--ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-rule: var(--rule);
+  --color-dim: var(--dim);
+  --color-copy: var(--copy);
+  --color-signal: var(--signal);
+  --color-path-p: var(--path-p);
+  --color-path-t: var(--path-t);
+  --color-path-m: var(--path-m);
+  --color-path-b: var(--path-b);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --ink: #0f1012;
+  --ink-raised: #3b3d43;
+  --rule: #2e3035;
+  --dim: #b6b8be;
+  --copy: #2b2d31;
+  --signal: #ffcb45;
+  --path-p: #e3262f;
+  --path-t: #1e5bff;
+  --path-m: #f2a100;
+  --path-b: #0f9a5f;
+
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: #f0f1ef;
+  --secondary-foreground: var(--ink);
+  --muted: #f0f1ef;
+  --muted-foreground: #5a5d62;
+  --accent: var(--signal);
+  --accent-foreground: var(--ink);
+  --destructive: #c62828;
+  --border: #e2e3e1;
+  --input: #e2e3e1;
+  --ring: var(--path-t);
+  --radius: 0;
+  /* one unit of the 1440 design grid, resolved against the nearest .tree-canvas container */
+  --u: calc(100cqw / 1440);
+  /* the same unit outside a container: viewport-based, capped at the 1440 grid */
+  --hu: calc(min(100vw, 1440px) / 1440);
+  --hu2: calc(min(100vw, 2000px) / 1440);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-ink font-sans;
+    /* keeps focused elements clear of the sticky questionnaire bar */
+    scroll-padding-bottom: 84px;
+  }
+  body {
+    @apply bg-ink text-foreground antialiased;
+  }
+}
+
+@utility tree-canvas {
+  container-type: inline-size;
+}
+
+/* Hovering a station or a path head quiets the other three branches. */
+.skill-tree:has([data-path="p"]:hover) [data-path]:not([data-path="p"]),
+.skill-tree:has([data-path="t"]:hover) [data-path]:not([data-path="t"]),
+.skill-tree:has([data-path="m"]:hover) [data-path]:not([data-path="m"]),
+.skill-tree:has([data-path="b"]:hover) [data-path]:not([data-path="b"]) {
+  opacity: 0.18;
+}
+
+/* The four-line bundle (brand/fork.tsx). Each line is a box with two borders and one rounded corner, nested so
+   the bends stay concentric. --k runs 0..3 from the top line down. Phones: thin lines that turn down the right gutter. */
+.fork {
+  --fs: 4px;
+  --fp: 6px;
+  --fr: 26px;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: center;
+  height: calc(3 * var(--fp) + var(--fs));
+  margin-left: -0.2em;
+  margin-right: -14px;
+}
+.fork-line {
+  /* phones: Performanță (the bottom line in markup order) takes the outside of the bend */
+  --j: calc(3 - var(--k));
+  position: absolute;
+  left: 0;
+  right: calc(var(--j) * var(--fp));
+  top: calc(var(--j) * var(--fp));
+  height: 3000px;
+  border-top: var(--fs) solid var(--fc);
+  border-right: var(--fs) solid var(--fc);
+  border-top-right-radius: calc(var(--fr) - var(--j) * var(--fp));
+}
+.fork-up .fork-line {
+  top: auto;
+  bottom: calc(var(--j) * var(--fp));
+  border-top: 0;
+  border-bottom: var(--fs) solid var(--fc);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: calc(var(--fr) - var(--j) * var(--fp));
+}
+/* In the headline the lines start behind the LVL 0 capsule (z-1), so they leave it with no gap at its rounded end. */
+.hero-capsule ~ .fork {
+  margin-left: -0.62em;
+}
+/* phones: the closing bundle keeps the thin gutter geometry, so it continues the lines from the section above */
+@media (min-width: 1024px) {
+  .fork,
+  .fork-thick {
+    --fs: calc(24 * var(--u));
+    --fp: calc(28 * var(--u));
+    --fr: calc(124 * var(--u));
+    margin-right: 0;
+  }
+  .fork-line {
+    --j: var(--k);
+  }
+}
+
+/* Trim a text box to its cap height, so big display type can be aligned optically. */
+.cap-trim {
+  text-box: trim-both cap alphabetic;
+}
+
+/* LVL digit strip: 0…n stacked, showing n. Rolls up from 0 when its row unlocks. */
+.lvl-roll {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1em;
+  line-height: 1em;
+  clip-path: inset(0 -0.1em);
+}
+.lvl-roll > span {
+  height: 1em;
+  flex: none;
+  transform: translateY(calc(var(--n) * -1em));
+}
+
+/* ───────── Motion ─────────
+   Everything below is enhancement: content is visible by default, and all of it is off under prefers-reduced-motion. */
+
+@keyframes line-up {
+  from {
+    transform: translateY(0.55em);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-0.4em -0.1em -0.4em -0.1em);
+  }
+}
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  25% {
+    opacity: 1;
+  }
+}
+@keyframes token-dock {
+  0% {
+    opacity: 0;
+    transform: translateY(-190px) scale(0.5);
+  }
+  25% {
+    opacity: 1;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.3em);
+  }
+}
+@keyframes fork-grow {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  40% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 -1400px 0);
+  }
+}
+/* the lines shoot a little past their stop, then settle */
+@keyframes fork-settle {
+  0% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(1.2%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes capsule-click {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+@keyframes draw-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.12;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes swap {
+  from {
+    opacity: 0.45;
+    transform: translateY(8px);
+  }
+}
+@keyframes charge-down {
+  from {
+    transform: translateY(-101%);
+  }
+}
+@keyframes photo-open {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes photo-settle {
+  from {
+    scale: 1.12;
+  }
+}
+@keyframes photo-drift {
+  to {
+    translate: 0 6%;
+  }
+}
+@keyframes arrow-run {
+  0% {
+    transform: none;
+  }
+  45% {
+    transform: translateX(160%);
+    opacity: 0;
+  }
+  46% {
+    transform: translateX(-160%);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes seg-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes playhead {
+  from {
+    left: 0;
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Load choreography, ~1.4s: photo opens, headline rises, the four lines run down, then the rest settles.
+     The inline script in the hero adds html.js at once and html.hero-ready when fonts and photo are in. */
+  html.js:not(.hero-ready) .hero-stage :is(.hero-photo, .hero-photo img, .hero-line, .hero-capsule, .hero-in, .hero-fork) {
+    animation-play-state: paused;
+  }
+  html.js:not(.tree-fallback) .skill-tree:not([data-motion]) {
+    visibility: hidden;
+  }
+  .hero-photo {
+    animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1s backwards;
+  }
+  .hero-photo img {
+    animation: photo-settle 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  @supports (animation-timeline: scroll()) {
+    .hero-photo img {
+      animation:
+        photo-settle 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards,
+        photo-drift linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 900px;
+    }
+  }
+  .hero-line {
+    animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .hero-fork {
+    animation:
+      fork-grow 0.8s cubic-bezier(0.5, 0, 0.2, 1) 0.5s backwards,
+      fork-settle 0.5s cubic-bezier(0.3, 0, 0.2, 1) 0.75s;
+  }
+  .hero-capsule {
+    animation: capsule-click 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+  }
+  .charge > span {
+    animation: charge-down 0.55s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+    animation-delay: calc(var(--i) * 30ms + 480ms);
+  }
+  .hero-in {
+    animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--i) * 80ms + 750ms);
+  }
+
+  .group:hover .cta-arrow,
+  .group:focus-visible .cta-arrow {
+    animation: arrow-run 0.55s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  /* Path switch: names roll, copy nudges in while staying readable, the session bar rebuilds in sequence. */
+  .roll-in {
+    display: block;
+    animation: line-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+  .swap-in {
+    animation: swap 0.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+  .token-dock {
+    animation: token-dock 0.6s cubic-bezier(0.3, 1.35, 0.5, 1) backwards;
+  }
+
+  /* Session track: always visible; it runs in again only after a path switch. */
+  .session[data-play] .track-fill {
+    animation: seg-in 0.7s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+  }
+  .session[data-play] .phase {
+    animation: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 120ms + 120ms + var(--track-delay, 0s));
+  }
+
+  /* The explorer's rail stays out until the tree's connector has arrived. */
+  .rail {
+    clip-path: inset(0);
+    transition: clip-path 0.45s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  html[data-tree="pending"] .rail {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  /* Phones and tablets: lines draw with the scroll and nodes pop as they come into view (scroll-driven, no JS). */
+  @supports (animation-timeline: view()) {
+    @media (max-width: 1023px) {
+      .rail,
+      .m-draw {
+        animation: draw-down linear both;
+        animation-timeline: view();
+        animation-range: entry 110px exit 110px;
+      }
+      .m-draw {
+        animation-range: entry 60px cover 45%;
+      }
+      .m-pop {
+        animation: pop-in linear both;
+        animation-timeline: view();
+        animation-range: entry 20% entry 110%;
+      }
+    }
+  }
+
+  /* Sections lift into place as they enter the viewport (scroll-driven, no JS). */
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+
+  /* Skill tree: TreeReveal sets data-motion, then marks each [data-at] element with data-on as the lines reach it. */
+  .skill-tree[data-motion] [data-at] {
+    opacity: 0;
+    transition:
+      opacity 0.2s ease-out,
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      clip-path 0.4s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  .skill-tree[data-motion] [data-at][data-on] {
+    opacity: 1;
+  }
+  /* Nodes click in with a short spring as the drawing head reaches them. */
+  .skill-tree[data-motion] [data-kind="node"],
+  .skill-tree[data-motion] [data-kind="pop"] {
+    transform: scale(0.55);
+    transition:
+      opacity 0.08s linear,
+      transform 0.16s cubic-bezier(0.3, 1.9, 0.6, 1);
+  }
+  .skill-tree[data-motion] [data-kind="node"] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .skill-tree[data-motion] [data-kind="wipe"] {
+    opacity: 1;
+    clip-path: inset(0 0 100% 0);
+  }
+  .skill-tree[data-motion] [data-kind="wipe"][data-on] {
+    clip-path: inset(-20px);
+  }
+  .skill-tree[data-motion] [data-kind="label"] {
+    transform: translateX(-12px);
+    transition-timing-function: ease-out, cubic-bezier(0.16, 1, 0.3, 1), ease-out;
+    transition-delay: 0.08s;
+  }
+  .skill-tree[data-motion] [data-kind="mask"] {
+    transform: translateY(0.5em);
+    clip-path: inset(0 0 100% 0);
+    transition-timing-function: ease-out, cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .skill-tree[data-motion] [data-kind][data-on] {
+    transform: none;
+  }
+  .skill-tree[data-motion] [data-kind="mask"][data-on] {
+    clip-path: inset(-0.4em -0.2em -0.4em -0.2em);
+  }
+  .skill-tree[data-motion] .lvl-roll > span {
+    transform: none;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .skill-tree[data-motion] [data-on] .lvl-roll > span {
+    transform: translateY(calc(var(--n) * -1em));
+  }
+}
+

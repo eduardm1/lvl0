@@ -1,0 +1,24 @@
+# LVL 0
+
+> LVL 0 este o academie de esports pentru copii și adolescenți de 7–17 ani, în construcție în Iași, România. Înainte de deschidere, strânge răspunsuri de la părinți printr-un chestionar, ca să stabilească formatul, programul și prețul.
+
+Stadiu: în construcție. Nu sunt încă stabilite prețul, durata și frecvența antrenamentelor, data deschiderii sau adresa sălii.
+
+## Ce propune
+- Antrenament de esports cu antrenor, în grupe mici, pe jocuri alese după ratingul PEGI. Antrenamentul include analiză de meciuri, tactică, lucru în echipă și joc ghidat; nu e joc liber.
+- Patru drumuri: Performanță (joc în echipă, competiții), Tech (date, programare), Media (comentariu, clipuri), Business (turnee și evenimente).
+- Cinci niveluri pe orice drum: LVL 0 Alege, LVL 1 Explorează, LVL 2 Exersează, LVL 3 Livrează, LVL 4 Predă.
+- Grupe de vârstă: Start (7–9 ani), Academie (10–13 ani), NXT (14–17 ani).
+- Angajamente la deschidere: antrenori verificați (cazier și cod de conduită), grupe mici, jocuri potrivite vârstei (PEGI), raport lunar pentru părinte.
+- Formate testate în chestionar: antrenament de 1–2 ori pe săptămână, after-school (teme, apoi antrenament) sau club la școala copilului.
+
+## Fondator
+- Eduard Modreanu: Education & Research Manager la Esports Team Twente (University of Twente); cercetare de licență la University of Twente (2021) despre cum învață copiii prin esports atunci când părinții sunt implicați; co-creator al minorului de esports de 15 ECTS de la University of Twente.
+
+## Pagini
+- [Pagina principală](https://lvl0.ro/): conceptul, drumurile, nivelurile și grupele de vârstă
+- [Chestionar pentru părinți](https://lvl0.ro/formular): format, program, preț, interese; nu cere date despre copil
+- [Confidențialitate](https://lvl0.ro/confidentialitate): ce date strânge chestionarul și de ce
+
+## In English
+LVL 0 is a youth esports academy (ages 7–17) being set up in Iași, Romania. It is not open yet; it is surveying parents to decide format, schedule and price. Four paths (Performance, Tech, Media, Business), five levels on each, coached small groups, PEGI-appropriate games.

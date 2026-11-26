@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- LVL 0 mark: the ring "0" with the four path lines leaving it and turning up, as in the hero -->
+  <defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs>
+  <rect width="64" height="64" rx="14" fill="#0f1012"/>
+  <g fill="none" stroke-width="4.5" clip-path="url(#r)">
+    <path d="M24 52H37.5A20.5 20.5 0 0 0 58 31.5V0" stroke="#e3262f"/>
+    <path d="M24 46.5H37.5A15 15 0 0 0 52.5 31.5V0" stroke="#1e5bff"/>
+    <path d="M24 41H37.5A9.5 9.5 0 0 0 47 31.5V0" stroke="#f2a100"/>
+    <path d="M24 35.5H37.5A4 4 0 0 0 41.5 31.5V0" stroke="#0f9a5f"/>
+  </g>
+  <circle cx="19" cy="44" r="14" fill="#0f1012"/>
+  <circle cx="19" cy="44" r="9.5" fill="none" stroke="#ffffff" stroke-width="6.5"/>
+</svg>
